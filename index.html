@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Modern Full-Stack Web Developer Portfolio showcasing projects, technical skills, and experience." />
+  <title>Prashant Chavda — Full-Stack Web Developer</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='monospace' font-weight='700' font-size='26'%3EPC%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-mark" id="brand-short">PC</span>
+        <span id="brand-name">Prashant.dev</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="cmd-trigger"
+          aria-label="Open command palette"
+          title="Quick Command Palette (Ctrl+K)"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Quick Jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Switch Light / Dark Mode"
+        >
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Let's Talk</a>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-status">Available for Freelance &amp; Full-Time Roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text" id="hero-name">Prashant Chavda</span>.<br />
+            <span id="hero-headline">Building fast, scalable web apps with modern craft.</span>
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            I design and engineer end-to-end digital products—combining clean UI/UX, resilient APIs, and high-performance cloud architectures.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View Featured Work →</a>
+            <a href="#contact" class="btn btn-secondary" id="hero-resume-btn">Hire / Contact Me</a>
+          </div>
+
+          <div class="hero-socials">
+            <span class="hero-socials-label">Find me on</span>
+            <a href="#" data-social="github" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+            </a>
+            <a href="#" data-social="linkedin" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+            </a>
+            <a href="#" data-social="twitter" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="X (Twitter)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-email>
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Right Bento Code Widget -->
+        <aside class="bento-card hero-widget reveal" aria-label="Developer Profile Summary">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="window-filename" id="snippet-filename">developer.config.ts</span>
+          </div>
+
+          <div class="code-block" id="hero-code-lines"></div>
+
+          <div class="hero-mini-stats" id="hero-mini-stats"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Tech Stack Marquee -->
+    <div class="marquee-wrap" aria-label="Core Technologies">
+      <div class="marquee-track" id="tech-marquee"></div>
+    </div>
+
+    <!-- About Bento Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / About Me</span>
+          <h2 class="section-title">Engineering products with <span class="gradient-text">speed &amp; clarity</span></h2>
+          <p class="section-subtitle">A quick look at how I work, what I focus on, and the numbers behind my projects.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card about-card bento-span-7 reveal">
+            <span class="card-label">Biography</span>
+            <h3 class="about-bio-title" id="about-bio-title"></h3>
+            <div id="about-bio-paragraphs" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </article>
+
+          <article class="bento-card about-card bento-span-5 reveal">
+            <span class="card-label">By The Numbers</span>
+            <div class="stats-grid" id="about-stats-grid"></div>
+          </article>
+
+          <article class="bento-card about-card bento-span-7 reveal">
+            <span class="card-label">Current Focus</span>
+            <div class="focus-list" id="about-focus-list"></div>
+          </article>
+
+          <article class="bento-card about-card bento-span-5 reveal">
+            <span class="card-label">Location &amp; Quick Connect</span>
+            <div class="connect-card-body">
+              <div>
+                <h3 style="font-size:1.18rem;font-weight:700;margin-bottom:4px;">Based in</h3>
+                <p id="about-location" style="color:var(--text-secondary);font-size:0.95rem;"></p>
+              </div>
+              <div class="email-copy-box">
+                <span class="email-text" id="about-email-text"></span>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-email>Copy</button>
+              </div>
+              <p style="font-size:0.84rem;color:var(--text-muted);">
+                Open to remote collaborations, freelance builds, and full-time engineering roles.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Tech Stack</span>
+          <h2 class="section-title">Tools &amp; technologies <span class="gradient-text">I ship with</span></h2>
+          <p class="section-subtitle">Filter by category to explore my frontend, backend, database, and tooling stack.</p>
+        </div>
+
+        <div class="skills-tabs reveal" id="skills-tabs" role="tablist" aria-label="Skill categories"></div>
+        <div class="skills-grid reveal" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / Selected Work</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">Click any project card to inspect architecture highlights, tech stack, and links.</p>
+        </div>
+
+        <div class="skills-tabs reveal" id="projects-tabs" role="tablist" aria-label="Project categories"></div>
+        <div class="projects-grid reveal" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Journey</span>
+          <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
+          <p class="section-subtitle">Roles, impact, and milestones along my engineering journey.</p>
+        </div>
+
+        <div class="timeline-grid reveal" id="experience-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / Get In Touch</span>
+          <h2 class="section-title">Let's build something <span class="gradient-text">remarkable</span></h2>
+          <p class="section-subtitle">Have a project, freelance opportunity, or role in mind? Drop a message below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="bento-card contact-info-card reveal">
+            <div>
+              <h3 style="font-size:1.35rem;font-weight:700;margin-bottom:10px;">Direct Contact</h3>
+              <p style="color:var(--text-secondary);font-size:0.94rem;">
+                I typically reply within 24 hours. You can message me using the form or reach out directly via email or socials.
+              </p>
+            </div>
+
+            <div class="contact-methods">
+              <div class="contact-method-item">
+                <div class="contact-method-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-method-label">Email</div>
+                  <div class="contact-method-value" id="contact-email-display"></div>
+                </div>
+              </div>
+
+              <div class="contact-method-item">
+                <div class="contact-method-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <div class="contact-method-label">Location</div>
+                  <div class="contact-method-value" id="contact-location-display"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="#" data-social="github" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+              <a href="#" data-social="linkedin" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">LinkedIn</a>
+              <a href="#" data-social="twitter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">X / Twitter</a>
+            </div>
+          </aside>
+
+          <div class="bento-card contact-form-card reveal">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" class="form-control" placeholder="e.g. Rohan Verma" required />
+                </div>
+                <div class="form-group">
+                  <label for="contact-email">Your Email</label>
+                  <input type="email" id="contact-email" class="form-control" placeholder="rohan@example.com" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" class="form-control" placeholder="Freelance Web App / Full-Time Role" />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" class="form-control" placeholder="Tell me about your project timeline, goals, or role..." required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary" id="contact-submit">Send Message →</button>
+                  <a href="#" id="mailto-fallback" class="btn btn-secondary">Open Email App</a>
+                </div>
+                <span class="form-note">Static site demo — use Email App or plug in Formspree.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        © <span id="footer-year">2026</span> <span id="footer-name">Prashant Chavda</span>. Built with modern HTML, CSS &amp; JS.
+      </p>
+      <a href="#top" class="btn btn-secondary btn-sm">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow" id="modal-category" style="margin-bottom:10px;">Full-Stack</span>
+          <h3 class="modal-title" id="modal-title">Project Title</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-desc" style="color:var(--text-secondary);font-size:0.96rem;"></p>
+
+      <div>
+        <h4 style="font-size:0.88rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:10px;">Key Engineering Highlights</h4>
+        <ul class="modal-highlights" id="modal-highlights"></ul>
+      </div>
+
+      <div class="tag-list" id="modal-tags"></div>
+
+      <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:8px;">
+        <a href="#" id="modal-live-link" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Live Demo →</a>
+        <a href="#" id="modal-repo-link" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Source Code</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop cmd-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-dialog">
+      <div class="cmd-search-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Search sections, actions, or links..." autocomplete="off" />
+        <kbd class="cmd-esc">ESC</kbd>
+      </div>
+      <div class="cmd-list" id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
